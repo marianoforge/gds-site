@@ -24,7 +24,8 @@ export async function GET() {
       },
       { status: 200 },
     );
-  } catch {
+  } catch (error) {
+    console.error("[health/db] error de base de datos", error);
     return NextResponse.json({ ok: false, error: "No se pudo conectar a la base de datos" }, { status: 502 });
   }
 }
