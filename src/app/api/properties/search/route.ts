@@ -238,7 +238,8 @@ export async function GET(request: Request) {
     const items = hasMore ? mapped.slice(0, pageSize) : mapped;
 
     return NextResponse.json({ items, page, pageSize, hasMore, source: "index" }, { status: 200 });
-  } catch {
+  } catch (error) {
+    console.error("[properties/search] error", error);
     return NextResponse.json({ error: "No se pudieron obtener propiedades" }, { status: 500 });
   }
 }

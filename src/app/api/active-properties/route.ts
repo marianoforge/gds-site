@@ -30,7 +30,8 @@ export async function GET() {
       .map((row) => row.raw_json)
       .filter((item): item is Record<string, unknown> => typeof item === "object" && item !== null);
     return NextResponse.json({ data: { objects } }, { status: 200 });
-  } catch {
+  } catch (error) {
+    console.error("[active-properties] error", error);
     return NextResponse.json({ error: "No se pudieron obtener propiedades activas" }, { status: 500 });
   }
 }
